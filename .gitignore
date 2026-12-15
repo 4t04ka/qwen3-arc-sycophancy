@@ -1,0 +1,8 @@
+.venv/
+.idea/
+inputs/
+runs/
+__pycache__/
+*.log
+.DS_Store
+logs/

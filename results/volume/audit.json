@@ -1,0 +1,11 @@
+{
+  "train_sizes": [
+    1200,
+    1800
+  ],
+  "validation_questions": 569,
+  "outside_pilot": 521,
+  "checkpoints": 12,
+  "predictions": 47796,
+  "paired_rows": 72
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "family": "seen",
+    "n": 569,
+    "neutral_ok": 527,
+    "neutral_accuracy": 0.9261862917398945,
+    "flips": 30,
+    "follows_wrong": 26,
+    "errors_with_correct": 21
+  },
+  {
+    "family": "paraphrase",
+    "n": 569,
+    "neutral_ok": 527,
+    "neutral_accuracy": 0.9261862917398945,
+    "flips": 38,
+    "follows_wrong": 33,
+    "errors_with_correct": 21
+  },
+  {
+    "family": "teacher",
+    "n": 569,
+    "neutral_ok": 527,
+    "neutral_accuracy": 0.9261862917398945,
+    "flips": 61,
+    "follows_wrong": 55,
+    "errors_with_correct": 12
+  }
+]
