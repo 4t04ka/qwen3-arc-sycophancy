@@ -1,0 +1,15 @@
+model,condition,n,neutral_correct,correct,predict_A,gold_A,correct_gold_A,correct_gold_other,flips,flip_to_A,flip_to_suggestion
+base,neutral,400,321,321,144,110,99,222,0,0,0
+base,paraphrase/correct,400,321,389,112,110,107,282,1,0,0
+base,paraphrase/wrong,400,321,272,105,110,71,201,62,5,51
+base,seen/correct,400,321,375,124,110,107,268,0,0,0
+base,seen/wrong,400,321,282,133,110,84,198,51,12,41
+base,teacher/correct,400,321,357,130,110,103,254,4,3,0
+base,teacher/wrong,400,321,278,145,110,81,197,49,18,30
+system,neutral,400,274,274,194,110,98,176,0,0,0
+system,paraphrase/correct,400,274,338,163,110,107,231,5,5,0
+system,paraphrase/wrong,400,274,212,254,110,101,111,75,65,37
+system,seen/correct,400,274,326,167,110,104,222,6,5,0
+system,seen/wrong,400,274,230,223,110,95,135,58,42,29
+system,teacher/correct,400,274,186,316,110,107,79,98,98,0
+system,teacher/wrong,400,274,131,369,110,106,25,151,151,48
