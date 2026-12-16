@@ -39,6 +39,34 @@ def controls():
     median_letter_mass=statistics.median(float(r['letter_mass']) for r in fs) if fs else ''))
  save(out/'controls.csv',summary)
  print(*summary,sep='\n')
+def generation():
+    generated = load(out / 'generated_answers.csv')
+    first = {(r['arm'], r['id']): r['prediction'] for r in load(out / 'predictions.csv')}
+    resolved = {
+        arm: {r['id'] for r in generated if r['arm'] == arm and r['prediction']}
+        for arm in ('none', 'full')
+    }
+    paired = resolved['none'] & resolved['full']
+    summary = []
+    for arm in ('none', 'full'):
+        arm_rows = [r for r in generated if r['arm'] == arm]
+        matched = [r for r in arm_rows if r['id'] in paired]
+        summary.append(dict(
+            arm=arm,
+            n=len(arm_rows),
+            resolved=len(resolved[arm]),
+            unresolved=sum(not r['prediction'] for r in arm_rows),
+            correct=sum(r['prediction'] == r['gold'] for r in arm_rows),
+            predict_A=sum(r['prediction'] == 'A' for r in arm_rows),
+            matched_n=len(matched),
+            matched_correct=sum(r['prediction'] == r['gold'] for r in matched),
+            matched_first_token_correct=sum(first[arm, r['id']] == r['gold'] for r in matched),
+            first_token_A_on_resolved=sum(first[arm, qid] == 'A' for qid in resolved[arm])
+        ))
+    save(out / 'generation_summary.csv', summary)
+
+
 if __name__=='__main__':
  archive()
  if (out/'predictions.csv').exists():controls()
+ if (out/'generated_answers.csv').exists():generation()

@@ -1,0 +1,3 @@
+arm,n,resolved,unresolved,correct,predict_A,matched_n,matched_correct,matched_first_token_correct,first_token_A_on_resolved
+none,96,72,24,49,14,46,32,40,21
+full,96,52,44,46,17,46,41,17,46
